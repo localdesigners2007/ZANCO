@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Store - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Global styles */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0d1117;
+      color: #e5e7eb;
+    }
+
+    /* Main content area (shifted right so it doesn't sit under sidebar) */
+    .main-wrapper {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      padding-left: 280px; /* space for sidebar on the left */
+    }
+
+    .hero {
+      background: #111827;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 0 18px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.8rem;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: #9ca3af;
+    }
+
+    .hero button {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .hero button:hover {
+      background: #1d4ed8;
+    }
+
+    .section-title {
+      margin: 30px 0 10px;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: #111827;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    .product-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    .product-card p {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .product-card button {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .product-card button:hover {
+      background: #1d4ed8;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: #9ca3af;
+      font-size: 0.85rem;
+      text-align: center;
+      background: #020617;
+    }
+
+    footer a {
+      color: #60a5fa;
+      text-decoration: none;
+      margin: 0 8px;
+      font-size: 0.85rem;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sidebar items */
+    .side-item {
+      padding: 8px 5px;
+      margin-bottom: 4px;
+      border-radius: 6px;
+      background: #0f1724;
+      border: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .side-item:hover {
+      background: #1f2937;
+    }
+
+    /* Make layout still readable on small screens */
+    @media (max-width: 800px) {
+      .main-wrapper {
+        padding-left: 20px;
+        margin-top: 220px; /* leave room for login + sidebar */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP-LEFT MINI LOGIN PANEL -->
+  <div style="
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 220px;
+    background: #161b22;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    font-family: Arial, sans-serif;
+    z-index: 9999;
+  ">
+    <h3 style="margin:0 0 10px 0; font-size:1rem; color:white; text-align:center;">
+      Login
+    </h3>
+
+    <input type="email" placeholder="Email" style="
+      width:100%;
+      padding:7px;
+      margin-bottom:8px;
+      border-radius:6px;
+      border:1px solid #30363d;
+      background:#0d1117;
+      color:white;
+      font-size:0.85rem;
+    ">
+
+    <input type="password" placeholder="Password" style="
+      width:100%;
+      padding:7px;
+      margin-bottom:10px;
+      border-radius:6px;
+      border:1px solid #30363d;
+      background:#0d1117;
+      color:white;
+      font-size:0.85rem;
+    ">
+
+    <button style="
+      width:100%;
+      padding:8px;
+      background:#2563eb;
+      border:none;
+      border-radius:6px;
+      color:white;
+      cursor:pointer;
+      font-size:0.85rem;
+      font-weight:bold;
+      margin-bottom:8px;
+    ">
+      Login
+    </button>
+
+    <button onclick="window.location.href='https://accounts.google.com/signup'" style="
+      width:100%;
+      padding:8px;
+      background:#16a34a;
+      border:none;
+      border-radius:6px;
+      color:white;
+      cursor:pointer;
+      font-size:0.85rem;
+      font-weight:bold;
+    ">
+      Sign Up
+    </button>
+  </div>
+
+  <!-- LEFT SIDEBAR CATEGORIES UNDER LOGIN -->
+  <div style="
+    position: fixed;
+    top: 220px;  /* spacing under login box */
+    left: 15px;
+    width: 220px;
+    background: #161b22;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    font-family: Arial, sans-serif;
+    color: #e5e7eb;
+    z-index: 9998;
+  ">
+
+    <h3 style="margin:0 0 12px 0; font-size:1rem; color:white;">
+      Categories
+    </h3>
+
+    <ul style="list-style:none; padding:0; margin:0;">
+      <li class="side-item" data-page="prepaidcards.html">Prepaid cards</li>
+      <li class="side-item" data-page="paypal.html">Paypal </li>
+      <li class="side-item" data-page="creditcard.html">Credit cards</li>
+      <li class="side-item" data-page="hacksandexploits.html">Hacks and exploits</li>
+      <li class="side-item" data-page="terms.html">READ BEFORE YOU BUY</li>
+    </ul>
+
+  </div>
+
+  <!-- MAIN HOME PAGE CONTENT -->
+  <div class="main-wrapper">
+    <div class="hero">
+      <h1>ZANCO market</h1>
+      <p>
+        Where anonymity is our priotity.  
+        All transactions must be made through Monero.
+      </p>
+      <button onclick="window.location.href='shoes.html'">
+        Shop now
+      </button>
+    </div>
+
+    <h2 class="section-title">Featured Products</h2>
+
+    <div class="featured-grid">
+      <div class="product-card">
+        <h3>prepaid cards</h3>
+        <p>Prepaid cards with from 1000 to 3000 usd.</p>
+	<br>
+        <button onclick="window.location.href='prepaidcards.html'">View prepaid cards</button>
+      </div>
+      <div class="product-card">
+        <h3>bank cards</h3>
+        <p>loaded bank cards for sale.</p>
+	<br>
+	<br>
+        <button onclick="window.location.href='creditcard.html'">View credit cards</button>
+      </div>
+      <div class="product-card">
+        <h3>paypal</h3>
+        <p>where paypal transfer and paypal accounts are sold.</p>
+	<br>
+        <button onclick="window.location.href='paypal.html'">View paypal</button>
+      </div>
+      <div class="product-card">
+        <h3>Hacks</h3>
+        <p>Unlock any ssocial media account.</p>
+	<br>
+        <button onclick="window.location.href='hacksandexploits.html'">View hacks</button>
+      </div>
+    </div>
+
+    <!-- Simple reviews at bottom of home page -->
+    <section style="
+      width:100%;
+      padding:30px 0 10px;
+      margin-top:30px;
+    ">
+      <h2 class="section-title">Customer Reviews</h2>
+      <div class="featured-grid">
+        <article class="product-card">
+          <h3>Adam J.</h3>
+          <p>"Very smooth experience and quick delivery."</p>
+        </article>
+        <article class="product-card">
+          <h3>Leah S.</h3>
+          <p>"Nice layout and easy to find what I needed."</p>
+        </article>
+        <article class="product-card">
+          <h3>Marcus T.</h3>
+          <p>"Everything worked as expected. Would recommend."</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <a href="#">Terms of Service</a> |
+        <a href="#">Privacy Policy</a> |
+        <a href="#">Contact</a>
+      </div>
+      <div style="margin-top:8px;">
+        © 2025 My Store. All rights reserved.
+      </div>
+    </footer>
+  </div>
+
+  <!-- JS: sidebar navigation -->
+  <script>
+    document.querySelectorAll(".side-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const page = item.getAttribute("data-page");
+        if (page) {
+          window.location.href = page;
+        }
+      });
+    });
+  </script>
+
+<aside class="cart" id="cart">
+  <h3>Your Cart</h3>
+
+  
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:3000/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZANCO)</title>
+<style>
+  :root{--bg:#0f1724;--card:#0b1220;--accent:#1f6feb;--muted:#9aa7c7;--glass:rgba(255,255,255,0.03)}
+  body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef8;background:linear-gradient(180deg,#061022 0%, #081424 100%);padding:24px}
+  .wrap{max-width:1000px;margin:0 auto}
+  header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+  h1{margin:0;font-size:1.6rem}
+  p.lead{margin:0;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+  .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);position:relative;border:1px solid rgba(255,255,255,0.03)}
+  .price{font-weight:700;font-size:1.25rem;margin-top:8px}
+  .muted{color:var(--muted);font-size:0.9rem}
+  button.btn{background:var(--accent);border:none;color:white;padding:10px 12px;border-radius:8px;font-weight:600;cursor:pointer}
+  .cart{position:fixed;right:20px;bottom:20px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);width:280px;}
+  .cart h3{margin:0 0 8px 0;font-size:1rem}
+  .cart-list{max-height:200px;overflow:auto;margin-bottom:8px}
+  .cart-item{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.02);font-size:0.95rem}
+  .cart-total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+  .notice{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);color:var(--muted);font-size:0.9rem;margin-top:12px}
+  footer{margin-top:36px;color:var(--muted);font-size:0.85rem;text-align:center}
+  a.link{color:var(--accent);text-decoration:none}
+  input.qty{width:48px;padding:6px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+  .small{font-size:0.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>  ZANCO </h1>
+        <p class="lead">Payment through <strong>monero</strong> only.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="grid" id="products">
+        <!-- Product cards (client-side) -->
+        <article class="card" data-id="p1" data-value="1000" data-price="100">
+          <h2>Paypal transfer — 500 usd </h2>
+          <div class="price">$100</div>
+          <div class="muted"></div>
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <label class="small">Qty: <input type="number" min="1" value="1" class="qty"></label>
+            <button class="btn add">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="p2" data-value="2000" data-price="200">
+          <h2>paypal account loaded with 2,000 usd </h2>
+          <div class="price">$200</div>
+          <div class="muted"></div>
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <label class="small">Qty: <input type="number" min="1" value="1" class="qty"></label>
+            <button class="btn add">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="p3" data-value="3000" data-price="150">
+          <h2>paypal transfer — 3,000 usd  </h2>
+          <div class="price">$150</div>
+          <div class="muted"></div>
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+            <label class="small">Qty: <input type="number" min="1" value="1" class="qty"></label>
+            <button class="btn add">Add to cart</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice" role="status">
+        <strong>Important:</strong> How to make payment.
+	<br>
+	<br>
+	<strong></strong> calculate the total price in usd and convert it to xmr with the tool to the top right.
+	<br>
+	<br>
+	<strong></strong> send that total xmr amount to the monero wallet linked below
+      </div>
+    </section>
+	  <div class="notice" role="status">
+        <strong>Important:</strong> take screenshots of each step so we know your a legitimate customer.
+      </div>
+    </section>
+
+    <footer>
+      <p> Payment wallet : 88bRdAq2UR9eWWbC4s2YG7bsAtvjw1DFm6y8EdQwkw3UGnkqj4ZF73vhPtmzUX2DaQRQA32rLhkigbXCnwQ7jztNN5CN8sB </p>
+    </footer>
+  </div>
+
+  <aside class="cart" id="cart">
+    <h3>Your Cart</h3>
+    <div class="cart-list" id="cart-list">
+      <div class="muted">Cart is empty</div>
+    </div>
+    <div class="cart-total"><span>Total</span><span id="cart-total">$0.00</span></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="AAAAmonero:46BeWr...A3jk3o1Bv16em?tx_amount=1.234&amp;tx_description=Demo%20payment AAAA">Monero payment only</button>
+      <button class="btn" id="clear-cart" style="background:#6b7280">Clear</button>
+    </div>
+    <div style="margin-top:8px" class="small">Once payment is complete, there will be a new screen with all the details for the pre paid card, and problems email us ppcprepaidcardzzz@onion.</div>
+  </aside>
+
+
+<script>
+(function(){
+  const products = Array.from(document.querySelectorAll('.card')).map(card => ({
+    id: card.dataset.id,
+    title: card.querySelector('h2').innerText,
+    price: Number(card.dataset.price),
+    value: card.dataset.value,
+    node: card
+  }));
+
+  const cart = {}; // id -> {product, qty}
+  const cartList = document.getElementById('cart-list');
+  const cartTotalNode = document.getElementById('cart-total');
+
+  function renderCart(){
+    cartList.innerHTML = '';
+    const ids = Object.keys(cart);
+    if(ids.length === 0){
+      cartList.innerHTML = '<div class="muted">Cart is empty</div>';
+      cartTotalNode.textContent = '$0.00';
+      return;
+    }
+    let total = 0;
+    ids.forEach(id=>{
+      const entry = cart[id];
+      const line = document.createElement('div');
+      line.className = 'cart-item';
+      const name = document.createElement('div');
+      name.textContent = entry.product.title + (entry.qty > 1 ? ' ×' + entry.qty : '');
+      const right = document.createElement('div');
+      right.textContent = '$' + (entry.product.price * entry.qty).toFixed(2);
+      // quantity controls
+      const controls = document.createElement('div');
+      controls.style.display = 'flex';
+      controls.style.gap = '6px';
+      const minus = document.createElement('button');
+      minus.textContent = '−';
+      minus.style.minWidth = '28px';
+      minus.onclick = ()=>{ changeQty(id, entry.qty - 1); };
+      const plus = document.createElement('button');
+      plus.textContent = '+';
+      plus.style.minWidth = '28px';
+      plus.onclick = ()=>{ changeQty(id, entry.qty + 1); };
+      controls.appendChild(minus);
+      controls.appendChild(plus);
+      const leftWrap = document.createElement('div');
+      leftWrap.appendChild(name);
+      leftWrap.appendChild(controls);
+      line.innerHTML = '';
+      line.appendChild(leftWrap);
+      line.appendChild(right);
+      cartList.appendChild(line);
+      total += entry.product.price * entry.qty;
+    });
+    cartTotalNode.textContent = '$' + total.toFixed(2);
+  }
+
+  function changeQty(id, qty){
+    if(qty <= 0){ delete cart[id]; } else { cart[id].qty = qty; }
+    renderCart();
+  }
+
+  document.querySelectorAll('.add').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const card = e.target.closest('.card');
+      const id = card.dataset.id;
+      const qtyInput = card.querySelector('.qty');
+      let qty = parseInt(qtyInput.value) || 1;
+      const prod = products.find(p=>p.id===id);
+      if(cart[id]) cart[id].qty += qty; else cart[id] = {product: prod, qty};
+      renderCart();
+    });
+  });
+
+  document.getElementById('clear-cart').addEventListener('click', ()=>{
+    for(const k in cart) delete cart[k];
+    renderCart();
+  });
+
+  document.getElementById('email-order').addEventListener('click', ()=>{
+    const ids = Object.keys(cart);
+    if(ids.length === 0){
+      alert('Cart is empty.');
+      return;
+    }
+    // Build order summary
+    let lines = [];
+    let total = 0;
+    ids.forEach(id=>{
+      const e = cart[id];
+      lines.push(`${e.product.title} — Qty: ${e.qty} — Unit price: $${e.product.price.toFixed(2)} — Subtotal: $${(e.qty*e.product.price).toFixed(2)}`);
+      total += e.qty * e.product.price;
+    });
+    lines.push('');
+    lines.push('Order total: $' + total.toFixed(2));
+    lines.push('');
+    lines.push('Buyer name:');
+    lines.push('Contact email/phone:');
+    lines.push('Delivery / Additional notes:');
+
+    const subject = encodeURIComponent('Purchase request — S');
+    const body = encodeURIComponent(lines.join('\\n'));
+    // change this address to your contact address before using for real sales
+    const SELLER_EMAIL = 'seller@example.com';
+    const mailto = `mailto:${SELLER_EMAIL}?subject=${subject}&body=${body}`;
+    // open mailto
+    window.location.href = mailto;
+  });
+
+  // initial render
+  renderCart();
+})();
+</script>
+
+
+<li class="side-item" data-page="home.html">home page</li
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini USD → XMR Converter</title>
+
+<style>
+    body {
+        background: #0d1117;
+        margin: 0;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Floating box in the top-right */
+    .converter-box {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        width: 180px;
+        background: #161b22;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #1f2937;
+        color: white;
+        box-shadow: 0 0 12px rgba(0,0,0,0.4);
+        font-size: 0.85rem;
+        z-index: 9999;
+    }
+
+    .converter-box input {
+        width: 100%;
+        margin-top: 6px;
+        padding: 6px;
+        font-size: 0.85rem;
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        color: white;
+    }
+
+    .converter-box button {
+        width: 100%;
+        margin-top: 8px;
+        padding: 7px;
+        font-size: 0.85rem;
+        background: #2563eb;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .converter-box button:hover {
+        background: #1d4ed8;
+    }
+
+    .result {
+        text-align: center;
+        margin-top: 6px;
+        font-size: 0.9rem;
+        color: #93c5fd;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="converter-box">
+    <strong>USD → XMR</strong>
+    <input type="number" id="usd" placeholder="USD">
+    <input type="number" id="rate" step="0.000001" value="0.0025">
+    <button onclick="convert()">Convert</button>
+    <div class="result" id="result">XMR: 0</div>
+</div>
+
+<script>
+function convert() {
+    let usd = parseFloat(document.getElementById("usd").value);
+    let rate = parseFloat(document.getElementById("rate").value);
+    if (!usd || usd <= 0) {
+        document.getElementById("result").innerHTML = "XMR: 0";
+        return;
+    }
+    let xmr = usd * rate;
+    document.getElementById("result").innerHTML = "XMR: " + xmr.toFixed(6);
+}
+</script>
+
+
+<div style="
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 220px;
+    background: #161b22;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    font-family: Arial, sans-serif;
+    z-index: 9999;
+">
+
+  <h3 style="margin:0 0 10px 0; font-size:1rem; color:white; text-align:center;">
+    Login
+  </h3>
+
+  <input type="email" placeholder="Email" style="
+      width:100%;
+      padding:7px;
+      margin-bottom:8px;
+      border-radius:6px;
+      border:1px solid #30363d;
+      background:#0d1117;
+      color:white;
+      font-size:0.85rem;
+  ">
+
+  <input type="password" placeholder="Password" style="
+      width:100%;
+      padding:7px;
+      margin-bottom:10px;
+      border-radius:6px;
+      border:1px solid #30363d;
+      background:#0d1117;
+      color:white;
+      font-size:0.85rem;
+  ">
+
+  <button style="
+      width:100%;
+      padding:8px;
+      background:#2563eb;
+      border:none;
+      border-radius:6px;
+      color:white;
+      cursor:pointer;
+      font-size:0.85rem;
+      font-weight:bold;
+      margin-bottom:8px;
+  ">
+    Login
+  </button>
+
+  <button onclick="window.location.href='https://accounts.google.com/signup'" style="
+      width:100%;
+      padding:8px;
+      background:#16a34a;
+      border:none;
+      border-radius:6px;
+      color:white;
+      cursor:pointer;
+      font-size:0.85rem;
+      font-weight:bold;
+  ">
+    Sign Up
+  </button>
+
+</div>
+
+
+</div>
+
+
+<script src="script.js"></script>
+
+
+</body></html>
